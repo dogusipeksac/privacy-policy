@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gizlilik Politikası · Hayat Simülasyonu: Kararlar</title>
+  <meta name="description" content="Hayat Simülasyonu: Kararlar / Life Simulation - Choices gizlilik politikası (Türkçe ve English).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -173,71 +174,204 @@
       .container { padding: 28px 20px; }
       h1 { font-size: 24px; }
     }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; max-width: 760px; margin: 0 auto 24px; }
+    .top-bar .back-link { margin: 0; }
+    .lang-nav { display: flex; gap: 8px; }
+    .lang-nav a { font-size: 13px; font-weight: 700; text-decoration: none; padding: 6px 14px; border: 1px solid var(--line); border-radius: 100px; }
+    section + section { margin-top: 32px; }
+    section { scroll-margin-top: 16px; }
+    li strong { color: var(--ink); }
+    ol { list-style: none; counter-reset: s; margin: 6px 0 14px; }
+    ol li { counter-increment: s; }
+    ol li::before { content: counter(s); top: 10px; left: 0; width: auto; height: auto; background: none; box-shadow: none; color: var(--primary); font-weight: 800; }
+    p, li { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
 
-  <a class="back-link" href="../">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M19 12H5M12 19l-7-7 7-7"/>
-    </svg>
-    Tüm Gizlilik Politikaları
-  </a>
+  <div class="top-bar">
+    <a class="back-link" href="../">← Tüm Gizlilik Politikaları</a>
+    <nav class="lang-nav" aria-label="Dil / Language">
+      <a href="#tr">Türkçe</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </div>
 
-  <div class="container">
+  <section class="container" id="tr">
     <div class="header">
       <div class="badge">Mobil Uygulama</div>
       <h1>Hayat Simülasyonu: Kararlar</h1>
-      <div class="updated">Son güncelleme: 4 Kasım 2026 · Geliştirici: Doğuş İpeksaç</div>
+      <div class="updated">Gizlilik Politikası · Son güncelleme: 24 Aralık 2026 · Geliştirici: Doğuş İpeksaç</div>
     </div>
+    <div class="intro">Hayat Simülasyonu: Kararlar, kararlarınızla bir hayatı baştan sona yaşadığınız bir simülasyon oyunudur. Oynamak için hesap açmanız gerekmez. Hayat kaydınız cihazınızda kalır. Sıralama, isteğe bağlı giriş, reklam ve hata raporu gibi özellikler ise aşağıda anlatılan verileri işler.</div>
+    <p><strong>Sürüm notu:</strong> Google veya Apple ile giriş, Kullanım istatistikleri düğmesi ve oyunun içinden silme 1.1.5 sürümüyle gelir. 1.1.4 ve önceki sürümlerde bunlar yoktur ve kullanım istatistikleri oyun açıldığında toplanır. Bu sürümlerdeki kayıtlarınızın silinmesi için bize yazabilirsiniz.</p>
 
-    <div class="intro">
-      <strong>Hayat Simülasyonu: Kararlar</strong>, kararlarınızla bir hayatı baştan sona yaşadığınız metin tabanlı, çevrimdışı bir simülasyon oyunudur. Kullanıcı hesabı açılmaz, buluta kişisel kayıt gönderilmez ve oyun verileriniz geliştirici sunucularında tutulmaz.
-    </div>
-
-    <h2><span class="num">1</span> Hangi Veriler Cihazınızda Kalır?</h2>
-    <p>Oyun verileriniz yalnızca oynadığınız cihazda yerel olarak saklanır:</p>
+    <h2><span class="num">1</span> Cihazınızda kalan veriler</h2>
     <ul>
-      <li><strong>Hayat Kaydı:</strong> Kurgusal karakter adı, yaş, kararlar, istatistikler ve hayat günlüğü.</li>
-      <li><strong>Hikâye İlerlemesi:</strong> Kütüphane kitapları, tamamlanan finaller ve başarımlar.</li>
-      <li><strong>Görünüm ve Oyun Tercihleri:</strong> Tema, yazı boyutu, ses, müzik ve titreşim ayarları.</li>
+      <li><strong>Hayat kaydı:</strong> Kurgusal karakter, yaş, kararlar, istatistikler ve hayat günlüğü.</li>
+      <li><strong>Hikâye ilerlemesi:</strong> Kitaplar, finaller ve başarımlar.</li>
+      <li><strong>Tercihler:</strong> Dil, tema, ses, titreşim ve hatırlatma ayarları.</li>
     </ul>
-    <p>Bu veriler hiçbir sunucuya yüklenmez. Uygulamayı cihazınızdan kaldırdığınızda yerel kayıtlar da silinir.</p>
+    <p>Bu dosyalar AES-256-GCM ile şifrelenir. Anahtar cihazın güvenli deposunda (iOS Keychain / Android Keystore) tutulur. Hayat kaydınız sunucularımıza yüklenmez. Kaydı başka telefona taşımak için oluşturduğunuz dosyayı nereye göndereceğinizi siz seçersiniz.</p>
 
-    <h2><span class="num">2</span> Güçlü Şifreleme (AES-256-GCM)</h2>
-    <p>Hayat kaydı, hikâye ilerlemesi ve başarımlarınız <strong>AES-256-GCM</strong> şifreleme algoritması ile korunur.</p>
-    <p>Şifreleme anahtarı cihazın donanımsal güvenlik kasasında (iOS Keychain / Android Keystore) üretilir ve saklanır. Cihaz dışından veya yetkisiz erişimlerle dosya okunamaz.</p>
-
-    <h2><span class="num">3</span> Toplamadığımız Kişisel Veriler</h2>
+    <h2><span class="num">2</span> Sıralama</h2>
+    <p>Oynadığınızda skorunuz herkese açık sıralamaya gönderilir. Gönderilen bilgiler:</p>
     <ul>
-      <li>Ad, soyad, e-posta veya telefon gibi gerçek kimlik bilgileri <strong>toplanmaz</strong>.</li>
-      <li>Konum takibi (GPS) <strong>yapılmaz</strong>.</li>
-      <li>Geliştiriciye ait harici bir analitik takip sunucusu <strong>kullanılmaz</strong>.</li>
+      <li>Takma adınız. Seçmezseniz "Oyuncu 1234" gibi bir ad kullanılır.</li>
+      <li>Oyun dilinizden belirlenen ülke kodu. Konumunuza bakılmaz.</li>
+      <li>Karakterinizin mesleği, serveti, yaşı ve şöhreti.</li>
+      <li>Kaydın size ait olduğunu gösteren rastgele bir kimlik.</li>
     </ul>
+    <p>Takma adınız herkese görünür; gerçek adınızı kullanmamanızı öneririz. Bu kimlik için arka planda anonim bir oturum açılır. Anonim oturum ad veya e-posta istemez.</p>
 
-    <h2><span class="num">4</span> Reklamlar ve Üçüncü Taraf Hizmetleri</h2>
-    <p>Oyun ücretsizdir ve gelir modeli olarak <strong>Google AdMob</strong> reklam ağını kullanır:</p>
+    <h2><span class="num">3</span> İsteğe bağlı giriş</h2>
+    <p>İsterseniz Google veya Apple hesabınızla giriş yaparak sıralama kaydınızı telefon değiştirince de koruyabilirsiniz. Giriş yaparsanız Firebase Authentication şunları saklar:</p>
     <ul>
-      <li><strong>İsteğe Bağlı Ödüllü Reklamlar:</strong> İkinci şans hakkı veya ek etkinlik hakkı için oyuncunun kendi isteğiyle izlediği reklamlar.</li>
-      <li><strong>Geçiş Reklamları:</strong> Oyun akışının doğal aralıklarında gösterilen kısa reklamlar.</li>
-      <li>Google AdMob; reklam kimliği (IDFA / AAID), yaklaşık konum (IP üzerinden) ve reklam etkileşimlerini sahtekarlık önleme ve reklam sunumu amacıyla işleyebilir. Ayrıntılar için: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a>.</li>
-      <li>iOS kullanıcıları için Apple Uygulama Takip Şeffaflığı (ATT) çerçevesinde izin talep edilir. İzin verilmediğinde kişiselleştirilmemiş genel reklamlar sunulur.</li>
+      <li>E-posta adresiniz. Apple'da "E-postamı Gizle"yi seçerseniz Apple'ın verdiği aktarma adresi.</li>
+      <li>Google veya Apple'ın paylaştığı ad ve Google hesabınızdaki profil resminin bağlantısı.</li>
+      <li>Hesap kimliğiniz, giriş zamanları ve güvenlik için IP adresi.</li>
+    </ul>
+    <p>Bu bilgiler sıralamada gösterilmez, pazarlama için kullanılmaz ve satılmaz. Şifreniz bize ulaşmaz.</p>
+
+    <h2><span class="num">4</span> Gönderdiğiniz yorum ve öneriler</h2>
+    <p>Bir hikâyeyi puanlar, yorumlar veya bize fikir gönderirseniz yazdığınız metin; puan, dil, uygulama sürümü ve oyunla ilgili sayılarla birlikte saklanır. Bunlar adınıza veya hesabınıza bağlanmaz. Lütfen bu alanlara kişisel bilgi yazmayın.</p>
+
+    <h2><span class="num">5</span> Kullanım istatistikleri ve hata raporları</h2>
+    <ul>
+      <li><strong>Firebase Analytics:</strong> Açılan ekranlar, oyun içi olaylar, satın alma olayları, cihaz türü, dil, IP üzerinden yaklaşık bölge ve uygulama kurulumuna ait kimlik. Android'de reklam kimliği de işlenebilir. Oyunu geliştirmek için kullanılır. Önceden onay gereken bölgelerde (ör. Avrupa) siz açmadıkça toplanmaz. Her yerde Ayarlar › Kullanım istatistikleri ile kapatabilirsiniz.</li>
+      <li><strong>Firebase Crashlytics:</strong> Uygulama çöktüğünde hata bilgisi, cihaz modeli, işletim sistemi ve kurulum kimliği.</li>
+      <li><strong>Firebase Remote Config:</strong> Oyun ayarlarını ve güncelleme bilgisini almak için kurulum kimliği.</li>
     </ul>
 
-    <h2><span class="num">5</span> Çocukların Gizliliği</h2>
-    <p>Uygulamamız genel kitleye yöneliktir ve 13 yaşın altındaki çocuklardan bilerek herhangi bir kişisel veri toplamamaktadır.</p>
+    <h2><span class="num">6</span> Reklamlar</h2>
+    <p>Oyun Google AdMob ile reklam gösterir. Ödüllü reklamları izlemek isteğe bağlıdır. AdMob; reklam kimliği (IDFA / AAID), IP adresi ve buradan çıkarılan yaklaşık konum, reklam etkileşimleri ve cihaz bilgilerini işleyebilir.</p>
+    <ul>
+      <li><strong>iOS:</strong> Uygulama Takip Şeffaflığı izni istenir. İzin vermezseniz kişiselleştirilmemiş reklam istenir.</li>
+      <li><strong>Android:</strong> Kişiselleştirilmemiş reklam istenir.</li>
+      <li>Bulunduğunuz bölgede gerekiyorsa reklam onayı ekranı gösterilir. Seçiminizi Ayarlar › Reklam gizlilik seçenekleri bölümünden değiştirebilirsiniz.</li>
+    </ul>
 
-    <h2><span class="num">6</span> Veri Silme ve Kullanıcı Hakları</h2>
-    <p>Tüm oyun verileriniz tamamen yerel cihazınızda bulunduğu için, verilerinizi silmek istediğinizde oyunu silmeniz veya oyun içinden yeni bir hayata başlamanız yeterlidir.</p>
+    <h2><span class="num">7</span> Satın almalar</h2>
+    <p>Ödemeler Google Play veya App Store üzerinden yapılır. Kart bilginiz bize ulaşmaz. Satın alma sonucu, içeriği açmak ve geri yüklemek için cihazınızda işlenir.</p>
 
-    <h2><span class="num">7</span> İletişim</h2>
-    <p>Gizlilik politikası veya oyunla ilgili her türlü soru, öneri ve talepleriniz için bizimle iletişime geçebilirsiniz:</p>
+    <h2><span class="num">8</span> Verileri işleyen hizmetler</h2>
+    <p>Google (Firebase, AdMob, Google Play, Google ile giriş) ve Apple (App Store, Apple ile giriş). Sıralama, yorum ve öneriler Google Cloud'un Avrupa bölgesinde saklanır. Diğer hizmetler verileri başka ülkelerde de işleyebilir.</p>
+    <ul>
+      <li>Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+      <li>Firebase: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">https://firebase.google.com/support/privacy</a></li>
+      <li>Apple: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+
+    <h2><span class="num">9</span> Saklama ve silme</h2>
+    <ul>
+      <li><strong>Cihazdaki veriler:</strong> Oyunu kaldırınca silinir.</li>
+      <li><strong>Hesap ve sıralama kaydı:</strong> Oyunda Profil veya Ayarlar › Hesabı sil ile silebilirsiniz. Giriş yapmadıysanız aynı yerdeki Sıralama kaydımı sil düğmesini kullanın. Ayrıntılar: <a href="https://dogusipeksac.com/privacy-policy/life-simulation/hesap-silme/">https://dogusipeksac.com/privacy-policy/life-simulation/hesap-silme/</a></li>
+      <li><strong>Sıralama kayıtları:</strong> Siz silene veya biz kaldırana kadar tutulur.</li>
+      <li><strong>Yorum ve öneriler:</strong> Hesabınıza bağlı olmadığı için oyundan silinemez. Metni ve yaklaşık tarihi yazarsanız bulup sileriz.</li>
+      <li><strong>Eski sürümler:</strong> 1.1.4 ve önceki sürümlerin sıralama kayıtları bir hesaba bağlı değildir. Bunları silmek için bize yazın.</li>
+      <li><strong>Google hizmetleri:</strong> Silinen hesap bilgileri Firebase'in yedeklerinden 180 gün içinde kalkar. Hata raporları 90 gün saklanır.</li>
+    </ul>
+
+    <h2><span class="num">10</span> Haklarınız</h2>
+    <p>Verilerinize erişmeyi, düzeltilmesini veya silinmesini isteyebilir, işlenmesine itiraz edebilirsiniz. KVKK veya GDPR kapsamındaysanız yetkili veri koruma kurumuna başvurma hakkınız da vardır. Bize yazmanız yeterlidir; en geç 30 gün içinde yanıt veririz.</p>
+
+    <h2><span class="num">11</span> Çocukların gizliliği</h2>
+    <p>Oyun genel kitleye yöneliktir ve 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamayız. Çocuğunuzun bize kişisel bilgi gönderdiğini düşünüyorsanız yazın, silelim.</p>
+
+    <h2><span class="num">12</span> Değişiklikler ve iletişim</h2>
+    <p>Bu metin değişirse güncel hâli bu sayfada yayınlanır.</p>
     <p>E-posta: <a href="mailto:ipeksac.dogus.19@gmail.com">ipeksac.dogus.19@gmail.com</a></p>
+  </section>
 
-    <div class="footer">
-      <p>© 2026 Doğuş İpeksaç. Tüm hakları saklıdır.</p>
+  <section class="container" id="en" lang="en">
+    <div class="header">
+      <div class="badge">Mobile App</div>
+      <h1>Life Simulation - Choices</h1>
+      <div class="updated">Privacy Policy · Last updated: 24 December 2026 · Developer: Doğuş İpeksaç</div>
     </div>
-  </div>
+    <div class="intro">Life Simulation - Choices is a game in which you live a whole life through your decisions. You don't need an account to play. Your life save stays on your device. Features such as the leaderboard, optional sign-in, ads and crash reports process the data described below.</div>
+    <p><strong>Version note:</strong> Sign-in with Google or Apple, the Usage statistics switch and in-game deletion arrive with version 1.1.5. Version 1.1.4 and earlier do not have them, and usage statistics are collected when the game is opened. You can write to us to have your records from these versions deleted.</p>
+
+    <h2><span class="num">1</span> Data that stays on your device</h2>
+    <ul>
+      <li><strong>Life save:</strong> The fictional character, age, decisions, stats and life journal.</li>
+      <li><strong>Story progress:</strong> Books, endings and achievements.</li>
+      <li><strong>Preferences:</strong> Language, theme, sound, vibration and reminder settings.</li>
+    </ul>
+    <p>These files are encrypted with AES-256-GCM. The key is kept in the device's secure storage (iOS Keychain / Android Keystore). Your life save is not uploaded to our servers. If you create a file to move your save to another phone, you choose where to send it.</p>
+
+    <h2><span class="num">2</span> Leaderboard</h2>
+    <p>When you play, your score is sent to a public leaderboard. We send:</p>
+    <ul>
+      <li>Your nickname. If you don't choose one, a name such as "Player 1234" is used.</li>
+      <li>A country code based on your game language. We don't check your location.</li>
+      <li>Your character's job, net worth, age and fame.</li>
+      <li>A random identifier showing that the record is yours.</li>
+    </ul>
+    <p>Your nickname is visible to everyone, so we recommend not using your real name. An anonymous session is opened in the background for this identifier. It does not ask for a name or email address.</p>
+
+    <h2><span class="num">3</span> Optional sign-in</h2>
+    <p>You may sign in with Google or Apple to keep your leaderboard record when you change phones. If you do, Firebase Authentication stores:</p>
+    <ul>
+      <li>Your email address, or the relay address from Apple if you choose "Hide My Email".</li>
+      <li>The name shared by Google or Apple, and a link to your Google profile picture.</li>
+      <li>Your account identifier, sign-in times, and your IP address for security.</li>
+    </ul>
+    <p>This information is not shown on the leaderboard, used for marketing or sold. We never receive your password.</p>
+
+    <h2><span class="num">4</span> Reviews and suggestions you send</h2>
+    <p>If you rate or review a story or send us an idea, we store your text with your rating, language, app version and a few numbers about your game. They are not linked to your name or account. Please don't include personal information.</p>
+
+    <h2><span class="num">5</span> Usage statistics and crash reports</h2>
+    <ul>
+      <li><strong>Firebase Analytics:</strong> Screens opened, in-game events, purchase events, device type, language, approximate region based on IP address, and an identifier for the app installation. On Android, the advertising ID may also be processed. We use this to improve the game. In regions that require prior consent (such as Europe), it is not collected unless you turn it on. You can turn it off anywhere under Settings › Usage statistics.</li>
+      <li><strong>Firebase Crashlytics:</strong> Error details, device model, operating system and an installation identifier when the app crashes.</li>
+      <li><strong>Firebase Remote Config:</strong> An installation identifier, used to fetch game settings and update information.</li>
+    </ul>
+
+    <h2><span class="num">6</span> Ads</h2>
+    <p>The game shows ads through Google AdMob. Watching rewarded ads is optional. AdMob may process the advertising ID (IDFA / AAID), your IP address and the approximate location derived from it, ad interactions and device information.</p>
+    <ul>
+      <li><strong>iOS:</strong> We ask for App Tracking Transparency permission. If you decline, non-personalized ads are requested.</li>
+      <li><strong>Android:</strong> Non-personalized ads are requested.</li>
+      <li>Where required in your region, an ad consent screen is shown. You can change your choice under Settings › Ad Privacy Options.</li>
+    </ul>
+
+    <h2><span class="num">7</span> Purchases</h2>
+    <p>Payments are made through Google Play or the App Store. We never receive your card details. The purchase result is processed on your device to unlock and restore content.</p>
+
+    <h2><span class="num">8</span> Services that process data</h2>
+    <p>Google (Firebase, AdMob, Google Play, Sign in with Google) and Apple (App Store, Sign in with Apple). Leaderboard records, reviews and suggestions are stored in Google Cloud's European region. Other services may process data in other countries.</p>
+    <ul>
+      <li>Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+      <li>Firebase: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">https://firebase.google.com/support/privacy</a></li>
+      <li>Apple: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+
+    <h2><span class="num">9</span> Retention and deletion</h2>
+    <ul>
+      <li><strong>Data on your device:</strong> Deleted when you uninstall the game.</li>
+      <li><strong>Account and leaderboard record:</strong> Delete them in the game under Profile or Settings › Delete account. If you never signed in, use Delete my leaderboard record in the same place. Details: <a href="https://dogusipeksac.com/privacy-policy/life-simulation/hesap-silme/">https://dogusipeksac.com/privacy-policy/life-simulation/hesap-silme/</a></li>
+      <li><strong>Leaderboard records:</strong> Kept until you delete them or we remove them.</li>
+      <li><strong>Reviews and suggestions:</strong> They are not linked to your account, so they can't be deleted in the game. Send us the text and approximate date and we will find and delete it.</li>
+      <li><strong>Older versions:</strong> Leaderboard records from version 1.1.4 and earlier are not linked to an account. Contact us to delete them.</li>
+      <li><strong>Google services:</strong> Deleted account information is removed from Firebase backups within 180 days. Crash reports are kept for 90 days.</li>
+    </ul>
+
+    <h2><span class="num">10</span> Your rights</h2>
+    <p>You can ask to access, correct or delete your data, or object to its processing. If the GDPR or the Turkish KVKK applies to you, you may also contact your data protection authority. Just write to us; we will reply within 30 days.</p>
+
+    <h2><span class="num">11</span> Children's privacy</h2>
+    <p>The game is meant for a general audience, and we don't knowingly collect personal data from children under 13. If you believe your child has sent us personal information, contact us and we will delete it.</p>
+
+    <h2><span class="num">12</span> Changes and contact</h2>
+    <p>If this text changes, the current version will be published on this page.</p>
+    <p>Email: <a href="mailto:ipeksac.dogus.19@gmail.com">ipeksac.dogus.19@gmail.com</a></p>
+    <div class="footer">
+      <p>© 2026 Doğuş İpeksaç. Tüm hakları saklıdır. All rights reserved.</p>
+    </div>
+  </section>
 
 </body>
 </html>

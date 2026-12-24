@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hesap ve Veri Silme · Hayat Simülasyonu: Kararlar</title>
+  <meta name="description" content="Hayat Simülasyonu: Kararlar / Life Simulation - Choices hesap ve veri silme (Türkçe ve English).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0F1220;
+      --card: #171B2E;
+      --ink: #F1F5F9;
+      --ink-soft: #94A3B8;
+      --primary: #E0B472;
+      --primary-soft: rgba(224, 180, 114, 0.14);
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --line: #2A3148;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      padding: 32px 20px 64px;
+    }
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 auto 24px;
+      width: fit-content;
+      max-width: 760px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 44px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .header .updated {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .intro {
+      font-size: 16px;
+      color: var(--ink-soft);
+      padding: 20px 22px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      margin-bottom: 36px;
+    }
+
+    .intro strong { color: var(--primary); font-weight: 700; }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 32px 0 14px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2 .num {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p { color: var(--ink-soft); margin-bottom: 12px; }
+    p strong { color: var(--ink); font-weight: 700; }
+
+    ul {
+      list-style: none;
+      margin: 6px 0 14px;
+    }
+
+    li {
+      position: relative;
+      padding: 10px 0 10px 30px;
+      color: var(--ink-soft);
+      border-bottom: 1px dashed var(--line);
+    }
+
+    li:last-child { border-bottom: none; }
+
+    li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 17px;
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+      padding-top: 24px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 48px; }
+      .container { padding: 28px 20px; }
+      h1 { font-size: 24px; }
+    }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; max-width: 760px; margin: 0 auto 24px; }
+    .top-bar .back-link { margin: 0; }
+    .lang-nav { display: flex; gap: 8px; }
+    .lang-nav a { font-size: 13px; font-weight: 700; text-decoration: none; padding: 6px 14px; border: 1px solid var(--line); border-radius: 100px; }
+    section + section { margin-top: 32px; }
+    section { scroll-margin-top: 16px; }
+    li strong { color: var(--ink); }
+    ol { list-style: none; counter-reset: s; margin: 6px 0 14px; }
+    ol li { counter-increment: s; }
+    ol li::before { content: counter(s); top: 10px; left: 0; width: auto; height: auto; background: none; box-shadow: none; color: var(--primary); font-weight: 800; }
+    p, li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a class="back-link" href="../">← Gizlilik Politikası</a>
+    <nav class="lang-nav" aria-label="Dil / Language">
+      <a href="#tr">Türkçe</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </div>
+
+  <section class="container" id="tr">
+    <div class="header">
+      <div class="badge">Mobil Uygulama</div>
+      <h1>Hayat Simülasyonu: Kararlar</h1>
+      <div class="updated">Hesap ve Veri Silme · Geliştirici: Doğuş İpeksaç</div>
+    </div>
+
+    <h2>Oyunun içinden silme</h2>
+    <ol>
+      <li>Hayat Simülasyonu'nu açın.</li>
+      <li><strong>Profil</strong> sayfasına veya <strong>Ayarlar</strong>'a gidin.</li>
+      <li>Hesap kartında <strong>Hesabı sil</strong>'e basın ve onaylayın.</li>
+      <li>Güvenlik için Google veya Apple ile yeniden giriş yapın.</li>
+    </ol>
+    <p>Bu seçenekler 1.1.5 ve sonraki sürümlerdedir. Daha eski bir sürüm kullanıyorsanız oyunu güncelleyin veya bize yazın.</p>
+    <p>Hesabınız hemen silinir. Bu işlem geri alınamaz.</p>
+    <p><strong>Giriş yapmadıysanız</strong> aynı yerde <strong>Sıralama kaydımı sil</strong>'e basın. Sıralama kayıtlarınız ve telefonunuza verilen anonim kimlik silinir.</p>
+
+    <h2>Oyuna erişemiyorsanız</h2>
+    <p><strong><a href="mailto:ipeksac.dogus.19@gmail.com">ipeksac.dogus.19@gmail.com</a></strong> adresine "Hayat Simülasyonu hesap silme" konusuyla yazın.</p>
+    <ul>
+      <li>Giriş yaptıysanız mesajı hesabınızın e-posta adresinden gönderin. Apple'da e-postanızı gizlediyseniz bunu belirtin.</li>
+      <li>Giriş yapmadıysanız sıralamadaki takma adınızı ve skorunuzu yazın.</li>
+    </ul>
+    <p>Kaydın size ait olduğunu doğrulamak için ek bilgi isteyebiliriz. Talebinizi en geç 30 gün içinde tamamlarız. <strong>Şifrenizi göndermeyin.</strong></p>
+
+    <h2>Neler silinir?</h2>
+    <ul>
+      <li>E-posta adresiniz, adınız, profil resmi bağlantınız ve hesap kimliğiniz</li>
+      <li>Hesabınıza bağlı bütün sıralama kayıtları</li>
+    </ul>
+
+    <h2>Neler silinmez?</h2>
+    <ul>
+      <li><strong>Hayat kaydınız ve hikâye ilerlemeniz:</strong> Yalnızca telefonunuzdadır. Silmek için oyunu kaldırın.</li>
+      <li><strong>Satın almalarınız:</strong> Google Play veya App Store hesabınıza bağlıdır.</li>
+      <li><strong>1.1.4 ve önceki sürümlerin sıralama kayıtları:</strong> Hesaba bağlı değildir. Silinmesi için bize yazın.</li>
+      <li><strong>Gönderdiğiniz yorum ve öneriler:</strong> Hesabınıza bağlı değildir. Metni ve yaklaşık tarihi yazarsanız sileriz.</li>
+      <li><strong>Kötüye kullanım nedeniyle gizlenen sıralama kayıtları:</strong> Kimseye gösterilmez, ancak kötüye kullanımı önlemek için tutulabilir.</li>
+    </ul>
+    <p>Silinen hesap bilgileri Firebase'in yedeklerinden 180 gün içinde kalkar.</p>
+
+    <h2>Hesabı silmeden veri silme</h2>
+    <p>Hesabınızı kapatmadan yalnızca sıralama kaydınızın, yorumunuzun veya önerinizin silinmesini isteyebilirsiniz. Aynı adrese yazmanız yeterlidir.</p>
+  </section>
+
+  <section class="container" id="en" lang="en">
+    <div class="header">
+      <div class="badge">Mobile App</div>
+      <h1>Life Simulation - Choices</h1>
+      <div class="updated">Account and Data Deletion · Developer: Doğuş İpeksaç</div>
+    </div>
+
+    <h2>Delete it in the game</h2>
+    <ol>
+      <li>Open Life Simulation.</li>
+      <li>Go to your <strong>Profile</strong> or <strong>Settings</strong>.</li>
+      <li>On the account card, tap <strong>Delete account</strong> and confirm.</li>
+      <li>Sign in again with Google or Apple for security.</li>
+    </ol>
+    <p>These options are in version 1.1.5 and later. If you use an older version, update the game or write to us.</p>
+    <p>Your account is deleted right away. This can't be undone.</p>
+    <p><strong>If you never signed in</strong>, tap <strong>Delete my leaderboard record</strong> in the same place. Your leaderboard records and the anonymous ID given to your phone are deleted.</p>
+
+    <h2>If you can't access the game</h2>
+    <p>Write to <strong><a href="mailto:ipeksac.dogus.19@gmail.com">ipeksac.dogus.19@gmail.com</a></strong> with the subject "Life Simulation account deletion".</p>
+    <ul>
+      <li>If you signed in, write from your account's email address. If you hid your email with Apple, please say so.</li>
+      <li>If you never signed in, include your leaderboard nickname and score.</li>
+    </ul>
+    <p>We may ask for more information to confirm that the record is yours. We complete requests within 30 days. <strong>Never send your password.</strong></p>
+
+    <h2>What is deleted?</h2>
+    <ul>
+      <li>Your email address, name, profile picture link and account identifier</li>
+      <li>All leaderboard records linked to your account</li>
+    </ul>
+
+    <h2>What is not deleted?</h2>
+    <ul>
+      <li><strong>Your life save and story progress:</strong> They are only on your phone. Uninstall the game to delete them.</li>
+      <li><strong>Your purchases:</strong> They belong to your Google Play or App Store account.</li>
+      <li><strong>Leaderboard records from version 1.1.4 and earlier:</strong> They are not linked to an account. Contact us to delete them.</li>
+      <li><strong>Reviews and suggestions you sent:</strong> They are not linked to your account. Send us the text and approximate date and we will delete them.</li>
+      <li><strong>Leaderboard records hidden for abuse:</strong> They are not shown to anyone, but may be kept to prevent abuse.</li>
+    </ul>
+    <p>Deleted account information is removed from Firebase backups within 180 days.</p>
+
+    <h2>Delete data without deleting your account</h2>
+    <p>You can ask us to delete only your leaderboard record, review or suggestion and keep your account. Just write to the same address.</p>
+    <div class="footer">
+      <p>© 2026 Doğuş İpeksaç. Tüm hakları saklıdır. All rights reserved.</p>
+    </div>
+  </section>
+
+</body>
+</html>
