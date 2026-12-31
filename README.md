@@ -18,6 +18,7 @@ Doğuş İpeksaç mobil uygulamalarının gizlilik politikalarının barındır�
 | HAREKET: Egzersiz & Kas Rehberi | `/hareket/` | `hareket/index.html` |
 | Telefonu Ver (Pass The Phone) | `/passthephone/` | `passthephone/index.html` |
 | Bizim Dünyamız (Our World) | `/ourworld/` | `ourworld/index.html` |
+| Slightly Off: Cozy Tidy Puzzle | `/slightly-off/` | `slightly-off/index.html` |
 
 ## Yeni uygulama ekleme
 
